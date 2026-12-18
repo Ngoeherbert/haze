@@ -3,6 +3,7 @@ import { brandInfo } from "../assets/assets";
 import { useShopStore } from "../store/useShopStore";
 import SectionHeader from "../components/SectionHeader";
 import ScrollReveal from "../components/ScrollReveal";
+import Icon from "../components/Icon";
 
 const Dashboard = () => {
   const { cart, wishlist, removeFromCart } = useShopStore();
@@ -87,20 +88,7 @@ const Dashboard = () => {
                   aria-label={`Remove ${item.name} from cart`}
                   className="text-zinc-400 hover:text-brand transition"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M3 6h18" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
+                  <Icon name="trash" size={16} className="shrink-0" />
                 </button>
               </div>
             ))}

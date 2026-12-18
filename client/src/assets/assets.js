@@ -12,11 +12,11 @@ import fitness from "./images/fitness.png";
 import home from "./images/home-living.png";
 
 // category bannerImage
-import accessoriesBg from "./images/home-living.png";
-import electronicsBg from "./images/home-living.png";
-import fashionBg from "./images/home-living.png";
-import homeBg from "./images/home-living.png";
-import fitnessBg from "./images/home-living.png";
+import accessoriesBg from "./images/accessoriesBg.avif";
+import electronicsBg from "./images/electronicsBg.avif";
+import fashionBg from "./images/fashionBg.avif";
+import homeBg from "./images/homeBg.avif";
+import fitnessBg from "./images/fitnessBg.avif";
 
 
 // Featured Products Images
@@ -60,7 +60,7 @@ export const promoBanner = {
 export const navLinks = [
   { id: "home", label: "Home", path: "/" },
   { id: "shop", label: "Shop", path: "/shop" },
-  { id: "categories", label: "Categories", path: "/categories" },
+  { id: "categories", label: "Categories", path: "/#categories" },
   { id: "deals", label: "Deals", path: "/deals" },
 ];
 
@@ -78,6 +78,8 @@ export const categories = [
     id: "electronics",
     name: "Electronics",
     description: "Latest tech essentials",
+    heroDescription:
+      "Explore cutting-edge gadgets, wearables, audio gear, and more. From smart devices to gaming peripherals, we carry only the best.",
     image: electronics,
     bannerImage: electronicsBg,
   },
@@ -85,6 +87,8 @@ export const categories = [
     id: "fashion",
     name: "Fashion",
     description: "Style that defines you",
+    heroDescription:
+      "Discover premium clothing and jewellery crafted with care. From everyday basics to statement pieces, find your signature look.",
     image: fashion,
     bannerImage: fashionBg,
   },
@@ -92,6 +96,8 @@ export const categories = [
     id: "home-living",
     name: "Home & Living",
     description: "Comfort meets design",
+    heroDescription:
+      "Elevate your living space with our curated collection of furniture and home décor. Beautifully designed, built to last.",
     image: home,
     bannerImage: homeBg,
   },
@@ -99,6 +105,8 @@ export const categories = [
     id: "fitness",
     name: "Fitness",
     description: "Gear for your best self",
+    heroDescription:
+      "Reach your fitness goals with professional-grade equipment and activewear. Designed for performance, built for endurance.",
     image: fitness,
     bannerImage: fitnessBg,
   },
@@ -106,10 +114,13 @@ export const categories = [
     id: "accessories",
     name: "Accessories",
     description: "Small things that matter",
+    heroDescription:
+      "The finishing touch to every outfit. Browse our carefully selected bags, jewellery, and everyday carry essentials.",
     image: accessories,
     bannerImage: accessoriesBg,
   },
 ];
+
 
 export const featuredProducts = [
   {
@@ -121,6 +132,8 @@ export const featuredProducts = [
     rating: 4.7,
     reviewsCount: 328,
     badge: "25% OFF",
+    description:
+      "Track your health and fitness with this premium smartwatch featuring heart rate monitoring, GPS tracking, and up to 7 days of battery life. Water-resistant design with a bright AMOLED display.",
     image: prod1,
   },
   {
@@ -132,6 +145,8 @@ export const featuredProducts = [
     rating: 4.9,
     reviewsCount: 512,
     badge: "Trending",
+    description:
+      "Immerse yourself in music with active noise-canceling headphones. Plush ear cushions, 30-hour battery life, and crystal-clear sound for work, travel, or relaxation.",
     image: prod2,
   },
   {
@@ -143,6 +158,8 @@ export const featuredProducts = [
     rating: 4.5,
     reviewsCount: 214,
     badge: null,
+    description:
+      "Responsive wireless game controller with ergonomic grips, customizable buttons, and low-latency Bluetooth connectivity for PC, console, and mobile gaming.",
     image: prod3,
   },
   {
@@ -154,6 +171,8 @@ export const featuredProducts = [
     rating: 4.6,
     reviewsCount: 184,
     badge: null,
+    description:
+      "Everyday essential crew neck t-shirt made from 100% combed cotton. Soft, breathable, and pre-shrunk for a lasting comfortable fit.",
     image: prod4,
   },
   {
@@ -165,6 +184,8 @@ export const featuredProducts = [
     rating: 4.8,
     reviewsCount: 276,
     badge: null,
+    description:
+      "Lightweight running sneakers with responsive cushioning and a breathable knit upper. Built for comfort on daily runs and casual wear.",
     image: prod5,
   },
   {
@@ -176,6 +197,8 @@ export const featuredProducts = [
     rating: 4.7,
     reviewsCount: 145,
     badge: null,
+    description:
+      "Classic aviator sunglasses with polarized UV400 lenses that reduce glare and protect your eyes. Lightweight metal frame with silicone nose pads.",
     image: prod6,
   },
   {
@@ -187,6 +210,8 @@ export const featuredProducts = [
     rating: 4.4,
     reviewsCount: 189,
     badge: null,
+    description:
+      "Slim messenger bag designed to carry laptops up to 15 inches. Water-resistant exterior with multiple organizer pockets for work and travel.",
     image: prod7,
   },
   {
@@ -198,9 +223,12 @@ export const featuredProducts = [
     rating: 4.6,
     reviewsCount: 92,
     badge: null,
+    description:
+      "Modern upholstered bed frame with a padded headboard and sturdy wooden legs. Available in multiple sizes and neutral fabric finishes.",
     image: prod8,
   },
 ];
+
 
 
 export const features = [

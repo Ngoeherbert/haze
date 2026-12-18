@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { brandInfo, navLinks } from "../assets/assets";
 import { useShopStore } from "../store/useShopStore";
+import Icon from "./Icon";
 
 const Navbar = () => {
   const { cart } = useShopStore();
@@ -50,20 +51,7 @@ const Navbar = () => {
             aria-label="Shopping Bag"
             className="relative text-zinc-800 hover:text-black transition"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-              <path d="M3 6h18" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
+            <Icon name="cart" size={20} className="shrink-0" />
 
             {totalCartItems > 0 && (
               <span className="absolute -top-2 -right-2 bg-brand text-white text-[10px] font-bold size-4.5 rounded-full flex items-center justify-center">

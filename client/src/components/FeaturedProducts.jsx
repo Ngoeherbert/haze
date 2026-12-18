@@ -2,6 +2,7 @@ import { brandInfo, featuredProducts } from "../assets/assets";
 import { useShopStore } from "../store/useShopStore";
 import SectionHeader from "./SectionHeader";
 import ScrollReveal from "./ScrollReveal";
+import Icon from "./Icon";
 
 const FeaturedProducts = () => {
   const { wishlist, addToCart, toggleWishlist } = useShopStore();
@@ -48,18 +49,11 @@ const FeaturedProducts = () => {
                           : "text-zinc-600 hover:text-brand"
                       }`}
                     >
-                      <svg
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill={isWishlisted ? "currentColor" : "none"}
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                      </svg>
+                      <Icon
+                        name={isWishlisted ? "heart-fill" : "heart"}
+                        size={15}
+                        className="shrink-0"
+                      />
                     </button>
 
                     <button
@@ -68,20 +62,7 @@ const FeaturedProducts = () => {
                       aria-label="Add to cart"
                       className="size-8 rounded-full bg-white shadow-sm flex items-center justify-center text-zinc-600 hover:text-black transition"
                     >
-                      <svg
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <circle cx="8" cy="21" r="1" />
-                        <circle cx="19" cy="21" r="1" />
-                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                      </svg>
+                      <Icon name="cart" size={15} className="shrink-0" />
                     </button>
                   </div>
                 </div>
@@ -96,15 +77,12 @@ const FeaturedProducts = () => {
                   <div className="flex items-center gap-1.5 mt-1">
                     <div className="flex items-center text-amber-400">
                       {[...Array(5)].map((_, i) => (
-                        <svg
+                        <Icon
                           key={i}
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                        >
-                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                        </svg>
+                          name="star"
+                          size={13}
+                          className="text-amber-400 shrink-0"
+                        />
                       ))}
                     </div>
                     <span className="text-xs text-zinc-500">

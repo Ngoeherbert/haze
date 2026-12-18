@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { brandInfo, categories } from "../assets/assets";
 import SectionHeader from "./SectionHeader";
 import ScrollReveal from "./ScrollReveal";
@@ -14,8 +15,8 @@ const Categories = () => {
       <div className="mt-12 flex flex-wrap justify-center gap-6">
         {categories.map((cat, i) => (
           <ScrollReveal key={cat.id} delay={i * 0.08}>
-            <a
-              href={`#category-${cat.id}`}
+            <Link
+              to={`/category/${cat.id}`}
               className="group block w-[183px] cursor-pointer"
             >
             <div className="w-[183px] h-[195px] bg-surface rounded-2xl overflow-hidden flex items-center justify-center p-5 group-hover:bg-gray-200/70 transition">
@@ -30,7 +31,7 @@ const Categories = () => {
               {cat.name}
             </h3>
             <p className="text-xs text-zinc-500 mt-0.5">{cat.description}</p>
-          </a>
+          </Link>
           </ScrollReveal>
         ))}
       </div>

@@ -17,7 +17,7 @@ const CategoriesPage = () => {
         {categories.map((cat, i) => (
           <ScrollReveal key={cat.id} delay={i * 0.08}>
             <Link
-              to={`/shop`}
+              to={`/category/${cat.id}`}
               className="group block rounded-2xl overflow-hidden border border-gray-200/80 bg-white"
             >
               <div className="relative w-full h-48 bg-surface overflow-hidden flex items-center justify-center p-6">

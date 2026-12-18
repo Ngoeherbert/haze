@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { toast } from "sonner";
 import { authData, brandInfo } from "../assets/assets";
 import { useShopStore } from "../store/useShopStore";
+import Icon from "../components/Icon";
 
 const API_URL = "http://localhost:5000/api/auth";
 
@@ -266,18 +267,7 @@ const Auth = ({ initialMode = "signin" }) => {
                   Full name
                 </label>
                 <div className="relative flex items-center">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    className="absolute left-3.5 text-zinc-400 pointer-events-none"
-                  >
-                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
+                  <Icon name="user" size={15} className="absolute left-3.5 text-zinc-400 pointer-events-none shrink-0" />
                   <input
                     type="text"
                     required
@@ -295,23 +285,12 @@ const Auth = ({ initialMode = "signin" }) => {
               <label className="block text-xs font-medium text-zinc-800 mb-1.5">
                 Email address
               </label>
-              <div className="relative flex items-center">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="absolute left-3.5 text-zinc-400 pointer-events-none"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <input
-                  type="email"
-                  required
-                  value={email}
+<div className="relative flex items-center">
+                  <Icon name="mail" size={15} className="absolute left-3.5 text-zinc-400 pointer-events-none shrink-0" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   className="w-full h-10.5 pl-10 pr-3.5 rounded-lg border border-black/15 text-xs sm:text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black transition"
@@ -324,23 +303,12 @@ const Auth = ({ initialMode = "signin" }) => {
               <label className="block text-xs font-medium text-zinc-800 mb-1.5">
                 Password
               </label>
-              <div className="relative flex items-center">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="absolute left-3.5 text-zinc-400 pointer-events-none"
-                >
-                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-                <input
-                  type="password"
-                  required
-                  value={password}
+<div className="relative flex items-center">
+                  <Icon name="lock" size={15} className="absolute left-3.5 text-zinc-400 pointer-events-none shrink-0" />
+                  <input
+                    type="password"
+                    required
+                    value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   className="w-full h-10.5 pl-10 pr-3.5 rounded-lg border border-black/15 text-xs sm:text-sm text-black placeholder:text-zinc-400 focus:outline-none focus:border-black transition"

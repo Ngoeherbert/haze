@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Outlet, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import Banner from "./components/banner";
 import Navbar from "./components/Navbar";
@@ -8,19 +9,36 @@ import Shop from "./pages/Shop";
 import Dashboard from "./pages/Dashboard";
 import Auth from "./pages/Auth";
 import CategoriesPage from "./pages/Categories";
+import CategoryPage from "./pages/CategoryPage";
+import ProductPage from "./pages/ProductPage";
 import DealsPage from "./pages/Deals";
 import NotFound from "./pages/NotFound";
 
-const StoreLayout = () => (
-  <div className="min-h-screen w-full bg-white text-black flex flex-col">
-    <Banner />
-    <Navbar />
-    <main className="flex-1">
-      <Outlet />
-    </main>
-    <Footer />
-  </div>
-);
+const StoreLayout = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [location]);
+
+  return (
+    <div className="min-h-screen w-full bg-white text-black flex flex-col">
+      <Banner />
+      <Navbar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
 // Wraps Auth to navigate after successful sign-in/sign-up.
 const AuthRoute = ({ mode }) => {
@@ -43,6 +61,8 @@ const App = () => {
           <Route path="/shop" element={<Shop />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/category/:id" element={<CategoryPage />} />
+          <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/deals" element={<DealsPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
