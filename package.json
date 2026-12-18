@@ -1,4 +1,14 @@
 {
   "name": "haze",
-  "packageManager": "yarn@4.14.1"
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace client dev\" \"yarn workspace server dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
 }
